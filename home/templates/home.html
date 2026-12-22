@@ -1,0 +1,362 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Hotel Search - Trending Destinations</title>
+    <style>
+      body {
+        font-family:
+          -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        max-width: 1100px;
+        margin: 30px auto;
+        padding: 0 20px;
+        color: #1a1a1a;
+      }
+      h2 {
+        margin-bottom: 4px;
+        font-size: 24px;
+      }
+      .subtitle {
+        color: #595959;
+        margin-top: 0;
+        margin-bottom: 20px;
+        font-size: 15px;
+      }
+
+      /* 2 cards on top, 3 cards on bottom */
+      .destinations-top {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 16px;
+        margin-bottom: 16px;
+      }
+      .destinations-bottom {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 16px;
+        margin-bottom: 28px;
+      }
+      .dest-card {
+        position: relative;
+        height: 220px;
+        border-radius: 10px;
+        overflow: hidden;
+        cursor: pointer;
+        background-size: cover;
+        background-position: center;
+        transition:
+          transform 0.2s ease,
+          box-shadow 0.2s ease;
+        border: 3px solid transparent;
+      }
+      .dest-card:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 6px 18px rgba(0, 0, 0, 0.18);
+      }
+      .dest-card.active {
+        border-color: #006ce4;
+      }
+      .dest-card::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(
+          to bottom,
+          rgba(0, 0, 0, 0.58) 0%,
+          rgba(0, 0, 0, 0.08) 55%,
+          rgba(0, 0, 0, 0.62) 100%
+        );
+      }
+      .dest-title {
+        position: relative;
+        z-index: 1;
+        color: #fff;
+        font-size: 22px;
+        font-weight: 700;
+        padding: 16px 18px;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        text-shadow: 0 1px 3px rgba(0, 0, 0, 0.6);
+      }
+      .dest-title img {
+        width: 24px;
+        height: 16px;
+        border-radius: 2px;
+        object-fit: cover;
+      }
+      .dest-price {
+        position: absolute;
+        left: 16px;
+        bottom: 14px;
+        z-index: 1;
+        background: rgba(0, 0, 0, 0.72);
+        color: #fff;
+        font-size: 13px;
+        font-weight: 600;
+        padding: 5px 11px;
+        border-radius: 999px;
+      }
+
+      /* Search section shown after picking a destination */
+      .search-panel {
+        display: none;
+        background: #f5f7fa;
+        padding: 18px;
+        border-radius: 10px;
+        margin-bottom: 24px;
+        border: 1px solid #e0e0e0;
+      }
+      .search-controls {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-top: 12px;
+      }
+      .search-controls input,
+      .search-controls select,
+      .search-controls button {
+        padding: 10px 12px;
+        border-radius: 6px;
+        border: 1px solid #ccc;
+        font-size: 14px;
+      }
+      .search-controls button {
+        background: #006ce4;
+        color: #fff;
+        border: none;
+        font-weight: 600;
+        cursor: pointer;
+      }
+      .search-controls button:hover {
+        background: #0057b8;
+      }
+      .hotel-card {
+        border: 1px solid #ddd;
+        border-radius: 8px;
+        padding: 16px;
+        margin-bottom: 12px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 16px;
+      }
+      .hotel-price {
+        font-size: 20px;
+        font-weight: 700;
+        color: #006ce4;
+        white-space: nowrap;
+      }
+    </style>
+  </head>
+  <body>
+    <h2>Trending destinations</h2>
+    <p class="subtitle">Most popular choices for travelers from Bangladesh</p>
+
+    <!-- Row 1: 2 Large Cards -->
+    <div class="destinations-top">
+      <div
+        class="dest-card"
+        data-location="Dhaka"
+        style="
+          background-image: url(&quot;https://us.images.westend61.de/0001890900pw/aerial-view-of-dhaka-city-with-residential-area-at-sunset-dhaka-bangladesh-AAEF22036.jpg&quot;);
+        "
+      >
+        <div class="dest-title">
+          Dhaka <img src="https://flagcdn.com/w40/bd.png" alt="BD" />
+        </div>
+        <div class="dest-price" data-price-badge>Click for prices</div>
+      </div>
+
+      <div
+        class="dest-card"
+        data-location="Sreemangal"
+        style="
+          background-image: url(&quot;https://lh3.googleusercontent.com/gps-cs-s/ANWiy9TnnRgZsQlAarh7WGUhiMM6Vt4eJfAKNg4GIFMP8_UUslmLc-NMmIKVwqqNUU6li-fvaTQZgLhifRFwctOvOgB2VyGPCacsGe9e3SLVHBBwO8l0PeepqWQinPWyBSZoxkvGbkQA=s1360-w1360-h1020-rw&quot;);
+        "
+      >
+        <div class="dest-title">
+          Sreemangal <img src="https://flagcdn.com/w40/bd.png" alt="BD" />
+        </div>
+        <div class="dest-price" data-price-badge>Click for prices</div>
+      </div>
+    </div>
+
+    <!-- Row 2: 3 Cards -->
+    <div class="destinations-bottom">
+      <div
+        class="dest-card"
+        data-location="Sajek Valley"
+        style="
+          background-image: url(&quot;https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS6FeOh2sWY1zvzh1V3EGvtk37CUe0qGWaxY1IXkdCTtSusBIjeaQ4u2hM&s=10&quot;);
+        "
+      >
+        <div class="dest-title">
+          Sajek Valley <img src="https://flagcdn.com/w40/bd.png" alt="BD" />
+        </div>
+        <div class="dest-price" data-price-badge>Click for prices</div>
+      </div>
+
+      <div
+        class="dest-card"
+        data-location="Cox's Bazar"
+        style="
+          background-image: url(&quot;https://images.trvl-media.com/place/956/6a04204d-7cda-4114-940a-60e1017eac42.jpg&quot;);
+        "
+      >
+        <div class="dest-title">
+          Cox's Bazar <img src="https://flagcdn.com/w40/bd.png" alt="BD" />
+        </div>
+        <div class="dest-price" data-price-badge>Click for prices</div>
+      </div>
+
+      <div
+        class="dest-card"
+        data-location="Saint Martin's Island"
+        style="
+          background-image: url(&quot;https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS7syeBQbJbE7utHFDqHf92u2k4UT414S7mKUaDvNUv7A&s=10&quot;);
+        "
+      >
+        <div class="dest-title">
+          Saint Martin's Island
+          <img src="https://flagcdn.com/w40/bd.png" alt="BD" />
+        </div>
+        <div class="dest-price" data-price-badge>Click for prices</div>
+      </div>
+    </div>
+
+    <!-- Search Bar (opens when a destination is clicked) -->
+    <div id="searchPanel" class="search-panel">
+      <strong id="selectedHeading" style="font-size: 18px">
+        Search hotels in Dhaka
+      </strong>
+      <div class="search-controls">
+        <select id="searchBySelect" onchange="toggleSearchOption()">
+          <option value="name">Search by Name</option>
+          <option value="price">Search by Price</option>
+        </select>
+        <input type="text" id="nameInput" placeholder="Search hotel name..." />
+        <input type="number" id="amountInput" placeholder="Max price..." />
+        <select id="sortSelect" onchange="fetchHotels()">
+          <option value="asc">Price: Low to High</option>
+          <option value="dsc">Price: High to Low</option>
+        </select>
+        <button type="button" onclick="fetchHotels()">Search Hotels</button>
+      </div>
+    </div>
+
+    <div id="results"></div>
+
+    <script>
+      const GET_HOTEL_URL = "{% url 'get_hotel' %}";
+      let selectedLocation = "";
+
+      document.querySelectorAll(".dest-card").forEach((card) => {
+        card.addEventListener("click", () => {
+          selectDestination(card.dataset.location, card);
+        });
+      });
+
+      function toggleSearchOption() {
+        const searchBy = document.getElementById("searchBySelect").value;
+        const input = document.getElementById("nameInput");
+        input.value = "";
+        if (searchBy === "price") {
+          input.type = "number";
+          input.placeholder = "Enter exact price...";
+        } else {
+          input.type = "text";
+          input.placeholder = "Search hotel name...";
+        }
+      }
+
+      function formatBDT(value) {
+        const num = Number(value);
+        if (!Number.isFinite(num)) return "Price on request";
+        return `৳${num.toLocaleString("en-BD")}`;
+      }
+
+      function selectDestination(place, cardEl) {
+        selectedLocation = place;
+
+        document
+          .querySelectorAll(".dest-card")
+          .forEach((c) => c.classList.remove("active"));
+        cardEl.classList.add("active");
+
+        document.getElementById("searchPanel").style.display = "block";
+        document.getElementById("selectedHeading").textContent =
+          `Search hotels in ${place}`;
+
+        const badge = cardEl.querySelector("[data-price-badge]");
+        if (badge) badge.textContent = "Loading...";
+
+        fetchHotels();
+      }
+
+      async function fetchHotels() {
+        const params = new URLSearchParams();
+        if (selectedLocation) params.append("location", selectedLocation);
+
+        const searchBy = document.getElementById("searchBySelect").value;
+        const searchVal = document.getElementById("nameInput").value.trim();
+        const amount = document.getElementById("amountInput").value.trim();
+        const sortBy = document.getElementById("sortSelect").value;
+
+        if (searchVal) {
+          params.append("search_by", searchBy);
+          params.append("search", searchVal);
+        }
+        if (amount) params.append("amount", amount);
+        params.append("sort_by", sortBy);
+
+        const container = document.getElementById("results");
+        const activeBadge = document.querySelector(
+          ".dest-card.active [data-price-badge]",
+        );
+        container.innerHTML = `<p>Loading hotels in <strong>${selectedLocation}</strong>...</p>`;
+
+        try {
+          const response = await fetch(`${GET_HOTEL_URL}?${params.toString()}`);
+          if (!response.ok) throw new Error(`HTTP ${response.status}`);
+
+          const data = await response.json();
+          const hotels = Array.isArray(data) ? data : (data.hotels ?? []);
+
+          if (hotels.length === 0) {
+            if (activeBadge) activeBadge.textContent = "No rates found";
+            container.innerHTML = `<p>No hotels found in <strong>${selectedLocation}</strong>.</p>`;
+            return;
+          }
+
+          const prices = hotels
+            .map((h) => Number(h.hotel_price ?? h.price))
+            .filter((n) => Number.isFinite(n));
+
+          if (activeBadge && prices.length > 0) {
+            activeBadge.textContent = `From ${formatBDT(Math.min(...prices))} / night`;
+          }
+
+          container.innerHTML = hotels
+            .map((hotel) => {
+              const price = hotel.hotel_price ?? hotel.price;
+              return `
+                <div class="hotel-card">
+                  <div>
+                    <h3 style="margin: 0 0 6px 0;">${hotel.hotel_name ?? hotel.name}</h3>
+                    <p style="margin: 0 0 6px 0; color: #555;">Location: ${hotel.location}</p>
+                    <p style="margin: 0;">${hotel.hotel_description ?? hotel.description ?? ""}</p>
+                  </div>
+                  <div class="hotel-price">${formatBDT(price)}</div>
+                </div>
+              `;
+            })
+            .join("");
+        } catch (err) {
+          if (activeBadge) activeBadge.textContent = "Error loading";
+          container.innerHTML = `<p style="color: #b00020;">Could not load hotels for <strong>${selectedLocation}</strong> (${err.message}).</p>`;
+        }
+      }
+    </script>
+  </body>
+</html>
